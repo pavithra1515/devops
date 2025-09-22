@@ -1,0 +1,15 @@
+trigger:
+- main  # This triggers the pipeline when there’s a push to the main branch
+
+pool:
+  vmImage: 'ubuntu-latest'  # Use a Linux-based VM to run the pipeline
+
+steps:
+- task: UsePythonVersion@0  # Install Python
+  inputs:
+    versionSpec: '3.x'  # Specify the version of Python to use
+
+- script: |
+    python --version  # Verify the Python version
+    python hello.py   # Run the hello.py script
+  displayName: 'Run hello.py'
